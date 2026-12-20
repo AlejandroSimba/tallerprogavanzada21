@@ -17,10 +17,25 @@ jobs:
           java-version: '21'
           cache: maven
       - name: Ejecutar pruebas unitarias y de integración
-        run: mvn -B clean test
+        run: mvn -B clean package
+      - name: Verificar endpoints y SSE sobre el JAR
+        shell: bash
+        run: |
+          java -jar target/pedidos-reactivos-1.0.0.jar > servidor.log 2>&1 &
+          app=$!
+          trap 'kill "$app" 2>/dev/null || true' EXIT
+          for i in {1..60}; do
+            if curl -fsS http://localhost:8080/api/pedidos >/dev/null; then break; fi
+            sleep 1
+          done
+          cat servidor.log
+          python3 scripts/verificar_api.py | tee resultados-http.log
       - name: Publicar informes de pruebas
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: resultados-junit
-          path: target/surefire-reports/
+          name: resultados-taller
+          path: |
+            target/surefire-reports/
+            servidor.log
+            resultados-http.log
