@@ -16,6 +16,17 @@ mvn spring-boot:run
 
 La API queda disponible en http://localhost:8080. El proyecto usa Netty como servidor reactivo, no Spring MVC. Para generar el JAR ejecutable: `mvn clean package`.
 
+### Ejecución desde Windows
+
+Desde la carpeta que contiene `pom.xml`, abrir una terminal de PowerShell en VS Code o el IDE elegido y comprobar las herramientas:
+
+```powershell
+java -version
+mvn -v
+```
+
+Si Java o Maven recién instalados no se reconocen, cerrar y volver a abrir el IDE o actualizar el PATH de la sesión. `mvn -v` debe mostrar Java 21. Mantener la terminal del servidor abierta y hacer las consultas desde una segunda terminal. Para detener el servidor, usar `Ctrl+C`.
+
 ## Endpoints
 
 | Método | Ruta | Respuesta |
