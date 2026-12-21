@@ -45,7 +45,17 @@ curl -i http://localhost:8080/api/pedidos/999
 curl -iN -H "Accept: text/event-stream" http://localhost:8080/api/pedidos/eventos
 ```
 
-En Windows, usar `curl.exe`. La colección de Postman también facilita la consulta de los cuatro endpoints (el caso por ID incluye las variantes 200 y 404).
+En PowerShell, utilizar `curl.exe` en lugar de `curl` para evitar el alias de Windows PowerShell:
+
+```powershell
+curl.exe -i http://localhost:8080/api/pedidos
+curl.exe -i http://localhost:8080/api/pedidos/aprobados
+curl.exe -i http://localhost:8080/api/pedidos/2
+curl.exe -i http://localhost:8080/api/pedidos/999
+curl.exe -i -N http://localhost:8080/api/pedidos/eventos
+```
+
+El parámetro `-i` muestra el estado y las cabeceras HTTP; `-N` evita el almacenamiento intermedio de la salida de SSE. El caso 404 es esperado. La colección de Postman es opcional.
 
 ## Datos y programación funcional
 
@@ -68,6 +78,8 @@ El resultado de `clientesAprobados()` es `[ANA, BEATRIZ, LUIS]`. Se calcula medi
 - Para repetir todas las verificaciones HTTP reales, con la API iniciada, ejecutar `python scripts/verificar_api.py`.
 
 Las pruebas de sistema y aceptación se documentan como escenarios manuales, no como pruebas automatizadas.
+
+Resultados registrados el 20/12/2026: las cinco consultas se verificaron en Windows con PowerShell, y el [workflow de GitHub Actions #2](https://github.com/AlejandroSimba/tallerprogavanzada21/actions/runs/50667175506) ejecutó diez pruebas automatizadas sin fallos, con `BUILD SUCCESS`. El mismo workflow registró seis eventos SSE en aproximadamente 6 segundos. Se distingue esta verificación técnica de una prueba de aceptación con usuarios finales.
 
 ## Arquitectura
 
